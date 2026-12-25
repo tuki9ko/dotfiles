@@ -20,3 +20,5 @@ dotfiles
 - .config/claude
 	- Claude Code の設定。`~/.config/claude` には Claude Code が実行時のファイルを書くので、ディレクトリごとではなく中身を1つずつリンクする
 	- `settings.json` や仕事用のスキルは入れていない
+- .codex/AGENTS.md
+	- Claude Code と Codex の共通ルール。Codex は `~/.codex/AGENTS.md` を直接読み、Claude Code は CLAUDE.md から `@` で読み込む

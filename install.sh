@@ -25,18 +25,18 @@ git submodule update --init
 for file in .[!.]* *;
 do
 	case "$file" in
-		.git|.gitmodules|.config|install.sh|README.md) continue ;;
+		.git|.gitmodules|.config|.codex|install.sh|README.md) continue ;;
 	esac
 	link "$DOTFILES/$file" "$HOME/$file"
 done
 
-# ~/.config/claude には Claude Code が実行時のファイルを書くので、ディレクトリごとはリンクしない
+# ~/.config/claude と ~/.codex には実行時のファイルが書かれるので、ディレクトリごとはリンクしない
 for file in .config/*;
 do
 	[ "$file" = .config/claude ] && continue
 	link "$DOTFILES/$file" "$HOME/$file"
 done
-for file in .config/claude/CLAUDE.md .config/claude/agents/* .config/claude/skills/*;
+for file in .config/claude/CLAUDE.md .config/claude/agents/* .config/claude/skills/* .codex/AGENTS.md;
 do
 	link "$DOTFILES/$file" "$HOME/$file"
 done

@@ -11,6 +11,9 @@ export GTK_IM_MODULE=fcitx
 export QT_IM_MODULE=fcitx
 export XMODIFIERS="@im=fcitx"
 export DefaultIMModule=fcitx
+
+export CLAUDE_CONFIG_DIR="$HOME/.config/claude"
+
 xset -r 49
 
 if type g++-7 >/dev/null 2>&1; then
@@ -23,6 +26,13 @@ then
 	export PATH="$HOME/.anyenv/bin:$PATH"
 	eval "$(anyenv init - zsh)"
 fi
+
+export EDITOR=vi
+eval "$(direnv hook zsh)"
+
+export GOENV_ROOT="${HOME}/.goenv"
+export PATH="${GOENV_ROOT}/bin:$PATH"
+eval "$(goenv init -)"
 
 WORDCHARS='?_-.[]~=&;!#$%^(){}<>'
 

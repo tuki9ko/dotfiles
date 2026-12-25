@@ -12,6 +12,8 @@ darwin*)
 	alias la='gls -a --color=auto'
 	alias lla='gls -al --color=auto'
 	alias lal='gls -al --color=auto'
+	alias grep='ggrep --with-filename --line-number --color=always'
+	alias sed='gsed'
 	;;
 linux*)
 	alias ls='ls --color=auto'
@@ -19,10 +21,11 @@ linux*)
 	alias la='ls -a --color=auto'
 	alias lla='ls -la --color=auto'
 	alias lal='ls -la --color=auto'
+	alias grep='grep --with-filename --line-number --color=always'
 	;;
 esac
 
-alias grep='grep --with-filename --line-number --color=always'
+
 
 alias rm='rm -i'
 alias cp='cp -i'

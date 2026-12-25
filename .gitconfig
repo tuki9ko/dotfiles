@@ -1,7 +1,7 @@
 # This is Git's per-user configuration file.
 [user]
 # Please adapt and uncomment the following lines:
-	#name = 
+	name = tuki9ko
 	#email = 
 [core]
 	editor = vim 
@@ -32,6 +32,7 @@
 	tree = log --pretty=format:'%Cgreen[%cd] %C(yellow)%h %Cblue<%cn> %Creset%s %Cred%d%Creset' --date=short  --decorate --graph --branches --tags --remotes
 	logd = log --oneline --graph --decorate
 	logg = log --graph --pretty='format:%C(yellow)%h%Creset %s %Cgreen(%an)%Creset %Cred%d%Creset'
+	ac = !aicommits -g 3 -t conventional
 [merge]
 	ff = false
 [pull]

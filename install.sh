@@ -1,16 +1,45 @@
 #!/bin/bash
+set -eu
 
-cd $HOME
+DOTFILES="$HOME/dotfiles"
 
-while read -d $'\0' file;
-do
-	if ! echo $file | grep \.git$;
+# 既存のファイルは日時付きの .bak に退避してからリンクする
+link() {
+	local src=$1 dest=$2
+	if [ -L "$dest" ];
 	then
-		ln -s $file -b -S .bak
+		[ "$(readlink "$dest")" = "$src" ] && return
+		rm "$dest"
+	elif [ -e "$dest" ];
+	then
+		mv "$dest" "$dest.bak.$(date +%Y%m%d%H%M%S)"
 	fi
-done < <(find dotfiles -mindepth 1 -maxdepth 1 -print0)
+	mkdir -p "$(dirname "$dest")"
+	ln -s "$src" "$dest"
+	echo "linked: $dest"
+}
 
-unlink install.sh
+cd "$DOTFILES"
+git submodule update --init
+
+for file in .[!.]* *;
+do
+	case "$file" in
+		.git|.gitmodules|.config|install.sh|README.md) continue ;;
+	esac
+	link "$DOTFILES/$file" "$HOME/$file"
+done
+
+# ~/.config/claude には Claude Code が実行時のファイルを書くので、ディレクトリごとはリンクしない
+for file in .config/*;
+do
+	[ "$file" = .config/claude ] && continue
+	link "$DOTFILES/$file" "$HOME/$file"
+done
+for file in .config/claude/CLAUDE.md .config/claude/agents/* .config/claude/skills/*;
+do
+	link "$DOTFILES/$file" "$HOME/$file"
+done
 
 # email はリポジトリに含めず、.gitconfig から include するマシンごとのファイルに置く
 if [ ! -e "$HOME/.gitconfig.local" ];
@@ -25,4 +54,3 @@ then
 fi
 
 echo enjoy!
-

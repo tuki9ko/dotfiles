@@ -10,10 +10,13 @@ dotfiles
 ## Install
 
 1. ホームディレクトリでリポジトリをクローン `git clone https://github.com/tuki9ko/dotfiles.git`
-2. インストーラ実行 `bash dotfiles/install.sh`
-3. **.gitconfig** を書き換える `vim .gitconfig`
+2. インストーラ実行 `bash dotfiles/install.sh`（submodule の取得もここでやる）
+3. git の email を聞かれるので入力する。`~/.gitconfig.local` に保存される
 
 ## Note
 
 - .gitconfig
-	- 仕事用とそうじゃない用のアカウントを使い分けるためにあえて不完全な設定にしてます。もっと良い方法があったら直す
+	- email はマシンごとに `~/.gitconfig.local` に書き、`.gitconfig` から include する
+- .config/claude
+	- Claude Code の設定。`~/.config/claude` には Claude Code が実行時のファイルを書くので、ディレクトリごとではなく中身を1つずつリンクする
+	- `settings.json` や仕事用のスキルは入れていない

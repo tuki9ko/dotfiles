@@ -1,0 +1,6 @@
+[submodule ".config/claude/skills/stop-ai-slop-jp"]
+	path = .config/claude/skills/stop-ai-slop-jp
+	url = https://github.com/tuki9ko/stop-ai-slop-jp
+[submodule ".config/claude/skills/stop-slop"]
+	path = .config/claude/skills/stop-slop
+	url = https://github.com/hardikpandya/stop-slop

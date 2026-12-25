@@ -1,8 +1,6 @@
 # This is Git's per-user configuration file.
 [user]
-# Please adapt and uncomment the following lines:
 	name = tuki9ko
-	#email = 
 [core]
 	editor = vim 
 	ignorecase = false
@@ -39,3 +37,5 @@
 	ff = only
 [push]
 	default = simple
+[include]
+	path = ~/.gitconfig.local

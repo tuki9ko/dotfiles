@@ -25,7 +25,7 @@ git submodule update --init
 for file in .[!.]* *;
 do
 	case "$file" in
-		.git|.gitmodules|.config|.codex|install.sh|README.md) continue ;;
+		.git|.gitmodules|.config|.codex|iterm2|install.sh|README.md) continue ;;
 	esac
 	link "$DOTFILES/$file" "$HOME/$file"
 done

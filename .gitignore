@@ -105,3 +105,7 @@ Temporary Items
 
 
 **/.claude/settings.local.json
+
+# マシンごとのファイル
+.config/gh/hosts.yml
+.config/karabiner/automatic_backups/
